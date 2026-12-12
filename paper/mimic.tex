@@ -1,0 +1,1066 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=184mm,paperheight=260mm,left=17mm,right=17mm,top=22mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.96]{inconsolata}
+\usepackage{xcolor,microtype}
+\definecolor{ink}{HTML}{182A3A}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{muted}{HTML}{425567}
+\definecolor{pale}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal,pdfborder={0 0 0}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus .4pt minus .5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\subhead}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\fact}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\lean}[1]{\par\vfill{\footnotesize\color{muted}\sffamily
+  \textbf{Lean}\enspace\texttt{#1}\par}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\lam}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mset}{\mathcal{M}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\page}{\clearpage}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+{\fontsize{27}{30}\sffamily\bfseries\selectfont
+The distribution of mimic numbers\par}
+{\large\color{teal}\sffamily Exact frequencies, sharp endpoints and a concentration law\par}
+{\sffamily\small\textbf{Project lead and publisher}\enspace
+\href{https://github.com/finleymynott-sketch}{Finley Mynott}\hfill
+\href{https://github.com/finleymynott-sketch/mimic-numbers/releases/tag/v1.0.0}{Lean proofs and source files}\par}
+{\sffamily\footnotesize\color{muted}\raggedright
+Finley Mynott directed the project and takes responsibility for publication.
+OpenAI Codex produced the mathematics, Lean proofs and manuscript.\par}
+\vspace{3pt}
+
+Read the decimal digits of \(147\) at \(3=10-7\). The first step gives
+\(1\cdot3^2+4\cdot3+7=28\). Repeating the rule gives
+\[
+                 147\ \longmapsto\ 28\ \longmapsto\ 14\ \longmapsto\ 7 .
+\]
+How many multiples of seven take each number of steps? Is there an upper
+bound? Bhattacharyya asked these questions in 2009 \cite{garden,article}.
+
+\subhead{The answer}
+Let \(b\ge2\) be the base, \(1\le d\le b\) the divisor and \(q=b-d\).
+The height of a positive multiple of \(d\) is the first time it reaches \(d\).
+We count the starting value as time zero. An orbit missing \(d\) has no height.
+
+\fact{When \(1\le q\le d\)} Every positive multiple reaches \(d\) and every
+nonnegative height occurs. A finite coefficient formula gives exact counts
+through any cutoff. Digit rules give the least input at each height and,
+when \(q\ge2\), the greatest.
+
+\fact{When \(q=0\) or \(q>d\)} The sole hit is \(d\) itself, at height zero.
+A divisibility test can succeed even when the iteration never reaches \(d\).
+
+\fact{How the distribution moves} In the first case the mean stays within a
+constant of the maximum, with an exponentially small lower tail. Class sizes
+grow doubly exponentially for \(2\le q\le d\). For \(q=1\), the two-step
+class has a whole interval of growth exponents.
+
+\subhead{The original decimal example}
+Below are the counts through \(10{,}000\). Among the first \(N\) multiples of
+seven, the three highest bins cover at least \(99.9982\%\) whenever \(N\ge10^6\).
+\vfill
+\vspace*{97pt}
+
+\page
+\heading{1.\quad The exact frequency law}
+Write \(n=\sum_j a_jb^j\), with \(0\le a_j<b\), and define
+\(F(n)=\sum_j a_jq^j\). Let \(H(n)=\min\{h\ge0:F^h(n)=d\}\) whenever this
+set is nonempty. Superscripts on maps denote iteration. Set
+\[
+ C_h(X)=\#\{n:1\le n\le X,\ d\mid n,\ H(n)=h\}.
+\]
+These counts give the entire empirical distribution, including the mass of
+non-hits by subtraction from \(\fl{X/d}\). Divide by \(\fl{X/d}\) when it is
+positive. Subtracting two prefixes gives counts on any interval.
+
+\subhead{A coefficient depending only on the parameters}
+Choose any \(L\) with \(X<b^L\). Use commuting Laurent variables
+\(z_0,\ldots,z_h\), and put
+\[
+ A_h(X)=[z_0^0\cdots z_{h-1}^0 z_h^d]\,
+ \left(\sum_{r=0}^{X} z_0^r\right)
+ \prod_{i=0}^{h-1}\prod_{j=0}^{L-1}
+ \left(\sum_{a=0}^{b-1}z_i^{-a b^j} z_{i+1}^{a q^j}\right).
+\]
+For \(h=0\) extract \([z_0^d]\). This product contains neither a height
+function nor an orbit search. The same \(L\) works at every height.
+
+\fact{Theorem 1} For all \(X,h\ge0\),
+\[
+ C_h(X)=
+ \begin{cases}
+ \ind{d\le X} & h=0,\\
+ 0 & h>0,\ d=b,\\
+ A_h(X)-A_{h-1}(X) & h>0,\ d<b .
+ \end{cases}
+\]
+
+\textit{Proof.} Choosing digits in row \(i\) specifies exactly one padded
+integer \(u_i<b^L\), contributing \(z_i^{-u_i}z_{i+1}^{F(u_i)}\).
+The zero exponents successively force \(u_0=r\) and \(u_{i+1}=F(u_i)\).
+The last power forces \(F^h(r)=d\). No transition is lost because
+\(0\le F(n)\le n\). Conversely each such \(r\) gives exactly one term.
+The coefficient therefore counts inputs hitting at time \(h\), possibly
+after an earlier visit.
+
+Since \(q\equiv b\pmod d\), any hit comes from a multiple of \(d\), and
+\(F(0)=0\) rules out zero. For \(d<b\), \(F(d)=d\) makes the hit sets nested.
+Subtracting consecutive counts gives first arrivals. For \(d=b\), \(F(n)\)
+is the units digit, which cannot equal \(b\).\hfill\(\square\)
+
+For example, with \(b=10,d=7\) the first coefficient counts
+\(7,14,21\) once the cutoff reaches \(21\). Only \(14,21\) have height one.
+At \(X=10{,}000\) the successive cumulative counts are
+\(1,3,18,459,1{,}428\). Their differences give the histogram on page 1.
+
+\lean{Formula.mass\_eq\quad distribution\quad Signed.complete}
+
+\page
+\heading{2.\quad Which heights occur?}
+For \(0<q<b\), an input below \(b\) is fixed. For \(n=r+by\) with \(y>0\)
+and \(0\le r<b\), we have \(F(n)=r+qF(y)\), hence \(q\le F(n)<n\).
+If \(q>d\), this proves isolation of the target. If \(1\le q\le d\), the only
+positive multiple of \(d\) below \(b\) is \(d\). Positivity, divisibility and
+strict descent above this range prove termination.
+
+\subhead{The least input of a height}
+Assume \(1\le q\le d\). Define \(S(t)=t\) for \(t<b\). For \(t\ge b\), write
+\(t-d=qa+r\), \(0\le r<q\), and put
+\[
+ S(t)=d+r+bS(a),\qquad
+ e_0=d,\quad e_1=2d,\quad e_{h+2}=S(e_{h+1}).
+\]
+\fact{Theorem 2} The least input of height \(h\) is \(e_h\).
+In particular the nonempty bins through \(X\ge d\) are exactly
+\(0,\ldots,R(X)\), where \(R(X)=\max\{h:e_h\le X\}\).
+
+\textit{Proof.} In fact \(F(S(t))=t\) and \(S(t)\) is least even among
+\(n\) satisfying \(F(n)\ge t\). Both assertions hold below \(b\). For \(t\ge b\),
+the units digit \(d+r<b\) gives equality by induction. If \(n=c+by\)
+satisfies \(c+qF(y)\ge t\), then \(F(y)\ge a\), as \(c<b=d+q\).
+Hence \(y\ge S(a)\). Equality forces \(c\ge d+r\), and a larger \(y\)
+already suffices. This proves both assertions by induction on \(t\).
+
+Now \(F(2d)=d\) and no smaller positive multiple other than \(d\) exists.
+Taking least preimages therefore gives the stated sequence. Each step
+strictly increases it, since \(S(t)>t\) for \(t\ge b\). This also constructs
+a witness for every height.\hfill\(\square\)
+
+\subhead{When the digit sum is the rule}
+If \(q=1\), then \(d=b-1\). Filling the lowest \(k\) positions with \(b-1\)
+gives \(S(kd)=b^k-1\), so
+\[
+        e_{h+2}=b^{e_{h+1}/d}-1 .
+\]
+Every positive-height class is infinite. Appending zero digits preserves the
+first image and gives arbitrarily large inputs of the same height.
+
+For \(b=10,d=7\), the first steps of the minimum sequence are
+\(7,14,28,77,588\). For instance, \(28-7=3\cdot7+0\) gives
+\(S(28)=7+10S(7)=77\). For the decimal digit sum
+\(d=9\), the sequence begins \(9,18,99,10^{11}-1\). The rule for the
+first appearance can jump by many orders of magnitude.
+
+\lean{earliest\_isLeast\quad record\_support\quad complete\_iff\quad infinite\_layer}
+
+\page
+\heading{3.\quad The last input and its scale}
+Assume \(2\le q\le d\). Let \(U(t)\) be the value in base \(b\) of the ordinary
+base-\(q\) digits of \(t\). Write \(u_h=U^h(d)\).
+
+\fact{Theorem 3} The largest input of height \(h\) is \(u_h\). Thus
+\(P_h=\#\{n:H(n)=h\}=C_h(u_h)\). A prefix attains this total exactly
+when \(X\ge u_h\).
+
+\textit{Proof.} We have \(F(U(t))=t\). The gain \(G(t)=U(t)-t\) satisfies
+\[
+           G(t)=(b-q)\fl{t/q}+bG(\fl{t/q}).
+\]
+It follows by induction that \(G\) is nondecreasing, so \(U(x+y)\ge U(x)+y\).
+For \(n=r+by\), induction on \(n\) gives
+\(U(F(n))\ge U(qF(y))+r=bU(F(y))+r\ge n\).
+Thus \(U(t)\) maximizes all \(n\) with \(F(n)\le t\). Iterating this bound
+proves maximality. Since \(U(t)>t\) for \(t\ge q\), the successive
+maxima have exactly the asserted heights.\hfill\(\square\)
+
+\subhead{Two positive constants with certified error bars}
+Let all logarithms be natural and put
+\[
+ \lambda=\frac{\log b}{\log q}>1,\qquad
+ B=\frac{(\lambda+1)\log b}{\lambda-1}.
+\]
+\fact{Theorem 4} For \(v_h=e_h\) and for \(v_h=u_h\) there is a constant
+\(c_v>0\) such that
+\[
+       |\log v_h-c_v\lambda^h|\le B\qquad(h\ge0).
+\]
+In particular, finite endpoint computations give rigorous
+enclosures \((\log v_h\pm B)/\lambda^h\) for these constants.
+
+\textit{Proof.} When \(b^j\le n<b^{j+1}\), the leading digit and the
+geometric sum give \(q^j\le F(n)\le bq^{j+1}\).
+Consequently \(|\log n-\lambda\log F(n)|\le B(\lambda-1)\).
+For \(s_h=\log v_h\), we have \(F(v_{h+1})=v_h\). Hence
+\((s_h-B)/\lambda^h\) increases and \((s_h+B)/\lambda^h\) decreases
+in the weak sense. Their gap tends to zero. The common limit is positive
+because \(v_h\) is unbounded.\hfill\(\square\)
+
+Sandwiching \(n\) between the endpoints gives
+\(\log\log n=H(n)\log\lambda+O_{b,d}(1)\) on positive multiples.
+The next page counts all representatives in each height class.
+
+As a concrete inversion, \(7=(21)_3\) and \(21=(210)_3\), so for
+the decimal divisor seven the first two positive-height maxima are
+\(21\) and \(210\). Iterating once more gives \(21{,}210\). These are
+maxima even though \(F\) can decrease as its input increases.
+
+\lean{last\_isGreatest\quad saturation\_iff\quad earliest\_law\quad last\_law\quad height\_loglog}
+
+\page
+\heading{4.\quad How large is a whole class?}
+Continue to assume \(2\le q\le d\), write \(c=c_u\), and set
+\[
+   a=\fl{b/q}\ge2,\qquad \beta=\frac{\log a}{\log b-\log q}.
+\]
+\fact{Theorem 5} For \(h\ge1\),
+\[
+ \beta c-\frac{\beta(c+2B)}{\lambda^{\fl{h/2}}}
+ \ \le\ \frac{\log P_h}{\lambda^h}\
+ \le\ c+\frac{B}{\lambda^h}.
+\]
+Thus \(\log\log P_h/h\to\log\lambda\). If \(q\mid b\), then \(\beta=1\)
+and \(\log P_h/\lambda^h\to c\). The two-sided estimate applies to
+the decimal example \(b=10,d=7\), where \(q\) does not divide \(b\).
+
+\subhead{Counting all inverse branches}
+Let \(p(t)=\#F^{-1}(t)\). Whenever \(bq^k\le t+b\), we claim \(p(t)\ge a^k\).
+For \(k=0\) use \(U(t)\). For the step from \(k\) to \(k+1\), take
+\(r=t\bmod q\), \(y=\fl{t/q}\). The \(a\) distinct units digits \(r+qi<b\),
+\(0\le i<a\), leave targets \(y-i\). Indeed,
+\[
+ (bq^k+i)q\le t+bq,\qquad bq^k\le y-i+b,\qquad y\ge i .
+\]
+The induction hypothesis applies separately to each target, and the units
+digits make the resulting input sets disjoint.
+
+Take \(k=\fl{\log_q(\fl{t/b}+1)}\). Then \(t<bq^{k+1}\) and
+\(B\ge\log b+\log q\). For every positive \(t\) this yields
+\[
+       \log p(t)\ \ge\ \beta(\lambda-1)(\log t-B).
+\]
+Let \(T_k(t)=\#\{n:F^k(n)=t\}\). Different parents have disjoint trees,
+and each \(F(x)=t\) satisfies \(\log x-B\ge\lambda(\log t-B)\).
+Multiplying the number of parents by the smallest subtree size gives,
+by induction,
+\[
+       \log T_k(t)\ \ge\ \beta(\log t-B)(\lambda^k-1).
+\]
+Choose \(k=\fl{h/2}\), \(m=h-k>0\). All \(k\)-step ancestors of \(u_m\)
+have height \(h\). Inserting \(\log u_m\ge c\lambda^m-B\) in the last
+inequality and using \(m\ge k\) proves the lower estimate.
+The upper estimate follows from \(P_h\le u_h\).\hfill\(\square\)
+
+For base ten and divisor seven the lower factor is
+\(\beta=\log 3/\log(10/3)\). The theorem determines the double-logarithmic
+growth rate in this case. Whether the leading constant on the single-log
+scale equals \(c\) when \(q\nmid b\) is left undecided here.
+
+\lean{parents\_lower\quad tree\_log\quad mass\_bounds\quad population\_loglog\_limit}
+
+\page
+\heading{5.\quad Where the frequency lies}
+Return to \(1\le q\le d\). Write \(R_N=R(dN)\) for the largest height
+among the first \(N\) positive multiples. Let \(W_h(x,N)\) count heights
+at most \(h\) among \(d(x+1),\ldots,d(x+N)\).
+
+\fact{Theorem 6} There is an integer \(C=C(b,d)>0\) such that for
+every \(N\ge1\) and integers \(x,h,k\ge0\),
+\[
+   h+C+5k\le R_N\quad\Longrightarrow\quad 2^k W_h(x,N)\le N.
+\]
+In particular, at least a fraction \(1-2^{-k}\) of the first \(N\)
+multiples lie in the top \(C+5k\) bins. The constants here are uniform
+in \(N\). The bound also applies to a shifted interval, always using the
+record of the \emph{first} \(N\) multiples as the reference.
+
+\subhead{Reduction to averages over all integers}
+Let \(f_h(n)=\ind{\exists j\le h,\ H(n)=j}\), with value zero for
+non-hits. We prove that for some \(C_0>0\),
+\begin{equation}
+ e_{h+C_0+5k}\le M\quad\Longrightarrow\quad
+ \frac1M\sum_{i=0}^{M-1}f_h(y+i)\le 2^{-k}\quad\text{for all }y\ge0 .
+ \tag{1}
+\end{equation}
+Take \(M=dN,\ y=d(x+1)\), and replace \(k\) by \(k+d\).
+The \(N\) sampled multiples form a subset of this interval. Since
+\(d\le2^d\), (1) gives Theorem 6 with \(C=C_0+5d\).
+
+\subhead{The finite-class case}
+For \(q\ge2\), Theorem 4 gives constants \(a_0,A_0>0\) with
+\(a_0\lambda^j\le\log e_j\le\log u_j\le A_0\lambda^j\) for every \(j\).
+The finite initial terms can be absorbed since \(d\ge2\).
+For each integer \(r\ge1\), choose \(w\) so that \(a_0\lambda^w\ge rA_0\).
+Then \(u_j^r\le e_{j+w}\). In fact if \(h+w\le R_N\), the first \(N\)
+multiples of height at most \(h\) number at most \(N^{1/r}\), since they
+are multiples of \(d\) at most \(u_h\), and \((u_h/d)^r\le N\).
+
+For (1) use \(r=2\) and \(j=h+k+1\). We have \(e_{k+1}\ge 2^k+b-1\),
+because \(2F(n)\le n+b-1\) and \(e_1=2d\ge b\).
+Thus \(u_j\ge2^k\) and \(u_j\ge u_h+1\).
+Choosing \(C_0=w+1\) gives \(M\ge u_j^2\ge 2^k(u_h+1)\).
+There are at most \(u_h+1\) possible inputs to count.
+
+A concentration statement needs to allow more than one bin. For
+instance, the largest height through \(10{,}000\) for the decimal divisor
+seven is four. On increasing the cutoff to \(39{,}879\), the largest
+height becomes five and its entire bin then consists of a single input.
+There can be very little mass at the record itself.
+
+\lean{concentration\quad finite\_tail\quad earliest\_exp\quad record\_tail}
+
+\page
+\heading{6.\quad Smoothing the digit sum}
+When \(q=1\), every positive bin is infinite, so an upper endpoint
+cannot control the tail. The following estimate replaces that argument.
+For real-valued functions on \(\N\), let
+\[
+ P_w f(x)=\frac1w\sum_{i=0}^{w-1} f(x+i),\qquad P=P_b,\qquad
+ \Delta f(x)=f(x+1)-f(x).
+\]
+\fact{Lemma} If \(0\le f\le1\), then for \(j\ge0\),
+\[
+       (j+1)(\Delta P^j f)^2+2b(P^{j+1}f)^2\le 2b
+\]
+pointwise. If \(P_W f\le c\) everywhere and \(2b\le(j+1)\delta^2\)
+with \(\delta\ge0\), then \(P^j f\le c+W\delta\) everywhere.
+
+\textit{Proof.} Two terms of the variance about \(Pg(x)\) give
+\[
+       (\Delta g)^2 + 2b(Pg)^2 \le 2b P(g^2).
+\]
+Write \(E_j(g)=(j+1)(\Delta g)^2+2b(Pg)^2\). Apply the previous inequality
+to \(Pg\), and use \((\Delta Pg)^2=(P\Delta g)^2\le P((\Delta g)^2)\)
+on the remaining \(j+1\) terms. We get \(E_{j+1}(Pg)\le P E_j(g)\),
+and \(E_0(f)\le 2b\). This proves the first claim. The gradient of \(P^j f\)
+is now bounded in magnitude by \(\delta\). Compare its value at \(x\)
+with its average over the next \(W\) positions, including \(x\).
+That average is \(P^jP_W f(x)\le c\), by commutation.\hfill\(\square\)
+
+\subhead{From independent digits to arbitrary intervals}
+In an aligned block of \(L=b^j\) inputs starting at \(La\), the last \(j\)
+digits range independently over all possibilities. Writing \(s_b\) for the
+ordinary digit sum, this gives the exact identity
+\[
+        P_L(f\circ s_b)(La)=P^jf(s_b(a)).
+\]
+If the aligned averages are at most \(c\in[0,1]\), every interval of length
+\(M\ge LW\) has average at most \(c+2/W\). Indeed it is covered by
+aligned blocks of total length at most \(M+2L\). Nonnegativity bounds
+the sum over the original interval by that over the cover.
+
+For \(d=b-1\) the target is fixed. In particular, \(f_{h+1}=f_h\circ s_b\).
+This lets us apply the lemma at every level. Controlling the total error
+while the number of levels grows is the next step.
+
+A useful consequence holds for any set whose fraction in every
+sufficiently long interval is small. Its inverse image under \(s_b\) also
+has this property. Choose \(W\) to make \(c\) small, then \(j\) large
+enough to make \(W\delta\) small. Finally take long intervals to
+suppress the boundary cost.
+
+\lean{Smoothing.energy\_bound\quad Smoothing.avg\_smooth\quad Smoothing.extend\_aligned}
+
+\page
+\heading{7.\quad A moving bound and the mean}
+For \(q=1\), fix \(W_0\ge5(2b+1)d\) and \(w>0\) with \(W_0^5\le e_w\).
+Put \(\eps=7/W_0\). We claim that for every \(h\) there is
+\(W\ge5(2b+1)d\) with \(W^5\le e_{h+w}\) and
+\[
+           P_M f_h(x)\le \eps-6/W \qquad(M\ge W,\ x\ge0).
+\]
+For \(h=0\), a singleton has average at most \(1/W_0\). Given the claim
+at \(h\), take \(j=2bW^4,\ \delta=W^{-2},\ L=b^j,\ W'=LW\).
+Smoothing gives a bound \(\eps-5/W\) on aligned blocks. The two extra
+blocks cost at most \(2/W\), leaving \(\eps-3/W\le\eps-6/W'\).
+
+The fifth power fits below the next endpoint. Indeed \(W<b^W\) and
+\[
+ 5d(2bW^4+W)\le 5d(2b+1)W^4\le W^5\le e_{h+w}.
+\]
+Consequently \((W')^5 < b^{e_{h+w}/d}=e_{h+w+1}+1\).
+This proves the claim by induction. For (1), take \(W_0=2^{c+k}\),
+where \(2^c\ge\max(7,5(2b+1)d)\), and \(w=5(c+k)+1\).
+Then \(e_w\ge 2^{w-1}\ge W_0^5\) and \(7/W_0\le2^{-k}\).
+This completes Theorem 6 in the remaining case.\hfill\(\square\)
+
+\subhead{A consequence for the mean}
+\fact{Theorem 7} If \(1\le q\le d\) and \(\overline H_N\) denotes the
+average height of the first \(N\ge1\) multiples, then
+\[
+           0\le R_N-\overline H_N\le C+10 .
+\]
+For \(2\le q\le d\) we also have
+\(\overline H_N=\log\log(dN)/\log\lambda+O_{b,d}(1)\).
+
+\textit{Proof.} Each height \(j\) contributes to \(R_N-j\) cumulative bins
+below the record. Therefore
+\[
+ N(R_N-\overline H_N)=\sum_{h=0}^{R_N-1}W_h(0,N).
+\]
+Allow \(CN\) for the highest \(C\) terms. The rest split into groups of
+at most five, with each term in group \(k\) at most \(N2^{-k}\), starting
+at \(k=0\). The groups contribute at most \(10N\).
+The second claim follows from \(e_{R_N}\le dN<e_{R_N+1}\) and Theorem 4.
+\hfill\(\square\)
+
+The proof is uniform and deliberately conservative. For \(b=10,d=9\)
+one can take \(c=10\), since \(2^{10}\ge945\), giving \(C=96\) after
+restriction to multiples. The exact recurrence for \(e_h\) is more useful
+for small samples.
+
+\lean{digit\_sum\_tight\_at\quad histogram\_tail\quad mean\_record\quad mean\_loglog}
+
+\page
+\heading{8.\quad Does a limiting shape exist?}
+Theorem 6 shows that height minus record is tight. This makes a limiting
+distribution a natural possibility. In fact there is no such limit, even if
+we replace the record by a different integer center at every sample size.
+
+Take \(1\le q\le d\). For \(t\in\Z\), write
+\[
+ G_N(t)=\frac1N\#\{1\le m\le N:H(dm)\le t\}.
+\]
+In particular \(G_N(t)=0\) for \(t<0\). Fix any integers \(c_N\).
+
+\fact{Theorem 8} If \(G_N(c_N+j)\) converges to \(G(j)\) for every
+\(j\in\Z\) as \(N\to\infty\), then \(G\) is constant. Hence no such
+limit is the cumulative distribution function of a probability on
+\(\Z\). For \(c_N=R_N\), at least one of the frequencies
+\(G_N(R_N-k)\), \(k\) a fixed positive integer, fails to converge.
+
+\subhead{One new observation versus a shift of the whole sample}
+\textit{Proof.} For any fixed \(t\), we have \(G_N(t)\to0\). This follows
+from Theorem 6 by first taking \(k\) large and then \(N\) large, since
+\(R_N\to\infty\).
+
+Consider adjacent offsets \(j,j+1\). Suppose their limits exist and are
+\(x,y\) respectively. We have \(0\le x\le y\). Whenever the center
+increases, integrality gives \(c_{N+1}+j\ge c_N+j+1\). All of the
+previously counted observations are still present, whence
+\[
+ G_{N+1}(c_{N+1}+j)\ \ge\ \frac{N}{N+1}G_N(c_N+j+1).
+\]
+If \(x<y\), this is impossible for all sufficiently large \(N\).
+The centers would therefore eventually be nonincreasing and bounded
+above. Comparison with a fixed threshold would force \(y=0\), a
+contradiction. Thus \(x=y\), proving the first claim by induction.
+
+With the record as center, \(G_N(R_N)=1\). On the other hand
+Theorem 6 with \(k=1\) gives \(G_N(R_N-C-5)\le1/2\), including
+when the threshold is negative. If all these \(C+6\) consecutive
+frequencies converged, the adjacent-limit argument would equate
+their limits. This proves the last claim.\hfill\(\square\)
+
+The result concerns the full sequence of sample sizes. It allows
+convergence along subsequences and does not rule out a limit after
+rescaling. It explains why exact, cutoff-dependent probabilities carry
+information that a single translated distribution cannot capture.
+
+\lean{adjacent\_limits\quad centered\_cdf\_constant\quad relative\_half\quad record\_oscillation}
+
+\page
+\heading{9.\quad Fixed classes for the digit sum}
+For \(q=1\), it is possible to describe much more than the vanishing
+fraction of inputs at each fixed height. Write \(b=d+1\),
+\(s(n)=F(n)\), and for \(X\) large enough put
+\[
+  D_h(X)=\frac{\log C_h(X)}{\log X},\qquad
+  P(z)=1+z+\cdots+z^d .
+\]
+Set \(T=2d+1\), \(a=d^2\) and
+\[
+ \alpha=\frac{1}{T\log b}\inf_{z>0}
+             \bigl(T\log P(z)-a\log z\bigr).
+\]
+\fact{Theorem 9} We have \(0<\alpha<1\). The subsequential limits of
+\(D_h(X)\) as \(X\to\infty\) are exactly
+\[
+ \begin{array}{c|c}
+     \text{height} & \text{set of limits}\\ \hline
+     0,1 & \{0\}\\
+     2 & [\alpha,1]\\
+     h\ge3 & \{1\}.
+ \end{array}
+\]
+Thus for each fixed \(h\ge3\), \(C_h(X)=X^{1+o(1)}\), even though
+\(C_h(X)/X\to0\). At height two the exponent itself oscillates.
+
+\subhead{A binary example}
+For \(b=2,d=1\), the two-step inputs are precisely the integers whose
+number of binary ones is a power of two greater than one. Here
+\[
+ \alpha=\frac{\log(27/4)}{3\log2}=0.91829\ldots .
+\]
+Indeed \(4(1+z)^3-27z=(2z-1)^2(z+4)\), so \(z=1/2\) attains the
+infimum. The exceptional behavior already occurs in the smallest base.
+
+\subhead{The first two classes}
+Clearly \(C_0(X)=1\) for \(X\ge d\). For \(L\ge1\), an \(L\)-digit
+string with leading zeroes allowed and sum \(d\) is a weak composition
+of \(d\) into \(L\) parts. No part can exceed \(d\). Excluding the target
+itself yields
+\[
+          C_1(b^L-1)=\binom{L+d-1}{d}-1 .
+\]
+This gives exponent zero by monotonicity between successive powers.
+The proof for the other heights occupies the next three pages.
+
+\lean{DigitSum.full\_one\quad limit\_one\quad main\quad spectrum\quad binary\_exponent}
+
+\page
+\heading{10.\quad Where the row is largest}
+Write \(p_L(t)=[z^t]P(z)^L\), zero outside \(0\le t\le Ld\). This counts
+strings of length \(L\) with digit sum \(t\), so for \(h\ge1\)
+\[
+ C_{h+1}(b^L-1)=\sum_{t=0}^{Ld} \ind{H(t)=h}p_L(t).
+ \tag{2}
+\]
+Each row is positive throughout its support by filling digits from the
+right. Complementing digits gives \(p_L(Ld-t)=p_L(t)\).
+
+\subhead{Log-concavity}
+For \(f=p_L\) and integers \(x\le y,\ k\ge0\), one has
+\[
+               f(x)f(y+k)\le f(x+k)f(y).
+\]
+It suffices to prove the case \(k=1\), since the intermediate factors
+can be canceled whenever the left side is positive. Start with the point
+mass \(p_0\). For \(g(t)=\sum_{i=0}^d f(t-i)\), the induction hypothesis
+applied to each summand gives
+\[
+ g(x)f(y+1)\le f(x+1)g(y),\qquad
+ f(x-d)g(y)\le g(x)f(y-d).
+\]
+Using \(g(t+1)-g(t)=f(t+1)-f(t-d)\) proves the one-step inequality
+for \(g\). In particular values increase weakly towards the middle from
+either end, by symmetry.
+
+\subhead{Tilting a row to put its maximum at a prescribed index}
+Write \(A_m=p_{Tm}(am)\), \(m\ge1\). For \(0<t\le Ld\), take
+\(z=p_L(t-1)/p_L(t)>0\). The ratio comparison shows that
+\(p_L(i)z^i\) is maximal at \(i=t\). Its sum is \(P(z)^L\), hence
+\[
+             P(z)^L\le(Ld+1)p_L(t)z^t .
+\]
+Conversely \(p_L(t)z^t\le P(z)^L\) for every positive \(z\).
+Taking \(L=Tm,\ t=am\) proves the effective bounds
+\[
+       \log A_m\le Tm\,\alpha\log b\le \log A_m+\log(Tmd+1).
+ \tag{3}
+\]
+Positivity of \(\alpha\) follows from \(A_1\ge p_T(1)=T>1\).
+At \(z=1\) the cost \(T\log P(z)-a\log z\) is \(T\log b\) and its
+derivative is \(Td/2-a=d/2>0\). Thus a smaller \(z\) gives strict
+improvement. Lean proves this last inequality using elementary bounds
+for powers and logarithms.
+
+\lean{DigitSum.shape\quad central\quad make\_mode\quad log\_edge\_lower\quad exponent\_bounds}
+
+\page
+\heading{11.\quad The gap that sets the exponent}
+A target for height two in (2) must have height one, so its digit sum
+must be \(d\) and it must exceed \(d\). We need two arithmetic facts.
+
+\fact{Gaps} No such target lies strictly between \(db^k\) and \(b^{k+1}\).
+Indeed it would begin with \(d\) and have some other positive digit.
+
+\fact{Upper bound on gaps} For any \(n>d\) there is a target \(t\) with
+\[
+                         n\le t\le bn/d+d .
+\]
+First, whenever \(s(n)\ge d\), we can find \(y>n\) with \(dy\le bn\)
+and \(s(y)\le d\). Write \(n=bx+r\). If \(s(x)\ge d\), use induction on
+\(x\) and multiply its witness by \(b\). Otherwise use \(y=b(x+1)\).
+Indeed \(s(x+1)\le s(x)+1\), since carrying cannot increase the digit
+sum beyond that. Also \(d\le r+s(x)\le r+x\), so \(d(x+1)\le n\).
+If \(s(n)<d\) simply use \(y=n\). In either case increase the units digit
+by \(d-s(y)\). This never causes a carry and gives the required \(t\).
+
+\subhead{Two bounds at almost the same length}
+For \(m\ge2\), use \(n=am\). The resulting \(t\) satisfies
+\[
+            am\le t\le bdm+d=(Tm+1)d-am .
+\]
+By symmetry and monotonicity towards the center, its coefficient at
+length \(Tm+1\) is at least the coefficient at \(am\), hence at least \(A_m\).
+Therefore
+\[
+                   C_2(b^{Tm+1}-1)\ge A_m .
+\]
+Conversely let \(m=(b^k-1)/d\), an integer since \(b\equiv1\pmod d\).
+At length \(Tm\), a target at most \(db^k\) is at most \(am+d\).
+A target at least \(b^{k+1}\) reflects to at most \(am-b\).
+Thus after reflection if necessary every target is bounded above by
+\(a(m+1)\). Pad to length \(T(m+1)\) and move towards the middle.
+We obtain
+\[
+                C_2(b^{Tm}-1)\le(Tmd+1)A_{m+1}.
+\]
+Equation (3) now gives \(\liminf D_2(X)=\alpha\). The lower estimate
+holds at lengths a fixed distance apart, which suffices by monotonicity
+of counts. The upper estimate holds along an unbounded sequence.
+
+\lean{DigitSum.bridge\quad gap\quad lower\_two\quad often\_upper\_two\quad lower\_two\_exponent}
+
+\page
+\heading{12.\quad Reaching the center}
+At length \(2m\) the central coefficient is maximal, so
+\[
+             p_{2m}(md)\ge \frac{b^{2m}}{2md+1}.
+\]
+For \(h\ge1\) there are arbitrarily large \(md\) of height \(h\).
+Using these as targets in (2) gives \(\limsup D_{h+1}(X)=1\).
+
+\subhead{For heights at least three the lower exponent is also one}
+Fix \(h\ge1\) and a positive integer \(r\). For every sufficiently large
+\(k\) we claim there is a number \(t\) of height \(h+1\) with
+\[
+                      rdk\le t\le rdk+2k .
+\]
+Choose \(B=b^j\le k<bB\) and \(v=\fl{rdk/B}+1\le rdb+1\).
+Fix a single \(y>rdb+1\) of height \(h\), independent of \(k\).
+For large \(j\), \(0\le y-s(v)\le jd\). Choose \(0\le z<B\)
+with digit sum \(y-s(v)\). Then \(t=vB+z\) has sum \(y\), hence height
+\(h+1\), and it lies in the required interval.
+
+At length \((2r+2)k\) this \(t\) is at least as close to the center
+as \(rdk\), so its coefficient is at least \(p_{2rk}(rdk)\).
+Equation (2) gives
+\[
+       C_{h+2}\bigl(b^{(2r+2)k}-1\bigr)
+           \ \ge\ \frac{b^{2rk}}{2rkd+1}.
+\]
+The lengths have bounded gaps for fixed \(r\). Hence the lower exponent
+is at least \(r/(r+1)\) for every \(r\), as claimed.
+
+\subhead{Every intermediate exponent occurs at height two}
+Let \(D=D_2\). Monotonicity of \(C_2\) and \(D\le1\) give, for large \(X\),
+\[
+             D(X)-D(X+1)\le\frac{\log2}{\log X}.
+\]
+For \(\alpha\le u\le1\), fix \(\delta>0\). Arbitrarily late there is an
+\(X\) with \(D(X)>u-\delta\). Take the first index from there with
+\(D<u+\delta\), which exists by the lower limit. If this requires a
+downward crossing, the displayed bound ensures it lands within
+\(\delta\) of \(u\) once \(X\) is large. This completes Theorem 9.
+\hfill\(\square\)
+
+\lean{DigitSum.near\quad bulk\quad upper\_exponent\quad limit\_higher\quad slow\_drop\quad spectrum}
+
+\page
+\heading{13.\quad Divisors above the base}
+The source's main theorem assumes \(d\le b\). The online question also
+speaks of an arbitrary positive divisor. For \(d>b\), the integer digit
+polynomial can produce nonpositive values. The following extension
+keeps the source's positive input domain. An orbit stops without a height
+if it leaves that domain before reaching \(d\). No absolute value is taken.
+
+\fact{Theorem 10} Put \(s=d-b>0\), so \(F\) evaluates digits at \(-s\).
+The target itself has height zero. At every strictly positive height the
+following table gives the number of inputs.
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Inputs at each positive height\\
+\midrule
+\(b<d<2b\) & Infinitely many\\
+\(d=2b,\ b>2\) & Exactly one\\
+\(d>2b\) or \((b,d)=(2,4)\) & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.} If \(s>b\) the units digit of any preimage of \(d\) must
+equal \(b\bmod s=b\), which is impossible. If \(2\le s\le b\), every
+nonnegative \(t\) has a representation at \(-s\). Write \(t=r+sw\),
+\(0\le r<s\), choose \(0\le c<s\) so \(w+c=su\), and use
+\(t=r-sc+s^2u\). The quotient \(u\le w<t\) for \(t>0\).
+For \(s=1\) use \(t\) ones in even positions.
+
+When \(s<b\), the digit pair with units digit \(s\) and next digit \(1\)
+has value zero. It can be inserted arbitrarily far to the left of any
+representation. This gives infinitely many predecessors at each step.
+For \(s=b\), reducing modulo \(b\) and removing the common units digit
+proves injectivity. If \(b>2\), evaluation sends \(2b\) to \(-2b\), so the
+unique ancestors hit for the first time. When \(b=2\), \(4\) is fixed,
+so there are no further first hits.\hfill\(\square\)
+
+\subhead{The signed coefficient rule}
+In the first two rows use \(A_h(X)\) from page 2 with \(q=-s\), directly.
+The target next maps to zero or a negative number. Thus visits cannot
+repeat. Negative intermediate values cannot match a subsequent input,
+and zero cannot lead to \(d\). Since \(|F(n)|\le n\), the same digit budget
+suffices. The last row needs only the height-zero bin.
+
+For example, in base ten with \(d=11\), both \(22\) and \(209\) are
+multiples. Evaluation at \(-1\) sends \(22\) to \(0\), so its height is
+undefined. The input \(209\) goes to \(2-0+9=11\) and has height one.
+
+\lean{Signed.first\_iff\_path\quad Signed.distribution\quad Signed.bounded\_iff}
+
+\page
+\heading{14.\quad Vanishing fixed-height frequencies}
+\fact{Theorem 11} For every \(b\ge2\), \(d\ge1\) and fixed \(h\ge0\), including
+the extension in Section 13,
+\[
+          \lim_{N\to\infty}\sup_{x\ge0}\frac{W_h(x,N)}N=0.
+\]
+Only \emph{defined} heights at most \(h\) are counted. In the terminating
+regime this says that the empirical mass leaves every fixed finite set
+of heights. For \(d>b\) we make no inference here about the limiting
+proportion that ever hit.
+
+\textit{Proof.} For \(d\le b\) use isolation or Theorem 6 and \(R_N\to\infty\).
+The finite or singleton cases above the base are immediate. For \(s=1\),
+complement every odd-position digit \(a\) to \(b-1-a\) on an aligned block.
+The distribution of the alternating sum is a translate of that of an
+ordinary sum. Extend a nonnegative indicator by zero on nonpositive
+indices. Translating then restricting to the half-line preserves the same
+uniform window bound, since the part left of zero contributes nothing.
+The smoothing proof in Section 6 therefore carries zero upper Banach
+density to the inverse image. Adding the singleton \(d\) and inducting
+proves the assertion.
+
+\subhead{Missing intervals at every scale}
+For \(2\le s<b\), say a set has gaps if every interval of \(Kw\) integers
+contains \(w\) consecutive missing integers for all \(w\ge1\), with one fixed
+\(K\). Singletons have gaps, and finite unions inherit them by nesting
+missing intervals. Each interval of \((2K)^j\) integers then contains at
+most \((2K-1)^j\) members. Subdivide into \(2K\) equal blocks and observe
+that a gap of twice a block length contains a whole block. This proves
+uniform sparsity by covering longer intervals.
+
+Gaps pull back through evaluation at \(-s\). Every \(2b^L\) consecutive
+nonnegative inputs contain an aligned block whose outputs cover \(s^L\)
+consecutive integers. Indeed restricting the low digits to \(0,\ldots,s-1\)
+gives such an interval by the rule \(r-sy\). Within an aligned block of
+\(b^k\) inputs the oscillation is at most \(2bs^k\). Choose \(T\) with
+\(s^T\ge K(4b+1)\), and take \(L=k+T\). A gap of length \((4b+1)s^k\)
+in that interval contains a value at distance at least \(2bs^k\)
+from either end. Its preimage's whole aligned \(b^k\)-block misses the set.
+Allowing one block of margin and taking \(w\le b^k\le bw\) proves the
+gap property. Iterate, then restrict to multiples of \(d\).\hfill\(\square\)
+
+\lean{Gaps.power\_bound\quad Signed.gaps\_by\quad Signed.uniform\_density\_zero}
+
+\page
+\heading{15.\quad Computing a histogram}
+A single table suffices to evaluate the distribution. The following
+algorithm is also verified in Lean. Let \(z=b-d\) be signed and let \(Y\)
+be the prefix of the cutoff read so far, starting with \(Y=0\). Store
+\(E=F(Y)\) and the Laurent polynomial \(P(T)=\sum_{0\le n<Y}T^{F(n)}\).
+Initialize \(E=0,\ P=0\).
+
+\subhead{Update one digit at a time}
+On reading a digit \(a\) from the most significant end, replace \(Y\)
+by \(bY+a\). The simultaneous update is
+\[
+ \begin{aligned}
+ P'(T)&=P(T^z)(1+T+\cdots+T^{b-1})
+       +T^{zE}\sum_{i=0}^{a-1}T^i,\\
+ E'&=a+zE .
+ \end{aligned}
+\]
+The full intervals arise from previously smaller prefixes. The partial
+interval arises from the unique equal prefix. At the end add \(T^E\)
+to include the cutoff. After \(L\) digits only exponents in \([-D,D]\)
+are needed, where \(D=(b-1)\sum_{j<L}|z|^j\).
+For \(z\ne0\), at most \(b\) digits need be tried for any output exponent.
+The executable materializes one array per digit. For fixed \(b\) and
+\(1\le |z|<b\) the table radius grows sublinearly in \(X\).
+
+\subhead{From the table to first arrivals}
+Let \(p_t=[T^t](P+T^E)\). For \(h\ge0\), the exact count at height \(h+1\)
+is
+\[
+   \sum_{t=1}^D p_t\,\ind{H(t)=h}
+       - \ind{d\le X,\ H(F(d))=h}.
+\]
+The correction removes the starting value \(d\), which already has
+height zero. A condition involving an undefined height contributes zero.
+The optimizer handles isolated targets and the \(d=2b\) boundary directly.
+
+If a bin at \(h+1\) is nonempty, its first image witnesses a nonempty bin
+at \(h\) in the same prefix. Indeed a path that hits must strictly decrease
+at each pre-hit step, or else it is stuck. Its positive values are multiples
+of \(d\), so \(H(n)+1\le n/d\). This proves both the first-empty-bin
+stopping rule and a finite bound for computation. Subtracting the sum of
+the reported bins from \(\fl{X/d}\) gives exactly the number of non-hits.
+
+\lean{Transfer.build\_valid\quad Transfer.evaluate\_eq\quad Signed.report\_spec}
+
+\page
+\heading{16.\quad Counting beyond a billion}
+For the decimal divisor seven, one can evaluate entire height classes
+without examining the positive multiples up to their last appearance.
+
+\fact{Theorem 12} Among all positive multiples of seven, exactly \(656\)
+have height three and exactly \(2{,}639{,}818\) have height four. The
+latter total is attained through \(X\) if and only if \(X\ge1{,}002{,}002{,}120\).
+
+\subhead{Five counts in one pass}
+Let \(p(t)=\#\{n\ge0:F(n)=t\}\), taking \(p(t)=0\) for \(t<0\). For
+\(h\ge1\), the predecessors of inputs of height \(h\) have height \(h+1\).
+No two targets share a predecessor. Hence
+\[
+           P_{h+1}=\sum_{1\le m\le u_h/7}\ind{H(7m)=h}\,p(7m).
+\]
+For height four the sum has just \(21{,}210/7=3{,}030\) terms.
+
+To compute each \(p\), keep the five entries
+\(V(t)_i=p(t-i)\), \(0\le i\le4\). Starting at
+\(V(0)=(1,0,0,0,0)\), read the ternary digits of the target from
+most to least significant. Appending \(r\in\{0,1,2\}\) gives
+\[
+ V(3t+r)_i=\sum_{j=0}^4 \ind{0\le r+3j-i<10}\,V(t)_j .
+\]
+Indeed the units digit \(a\) of a representation \(a+10n\) satisfies
+\(i+a+3F(n)=3t+r\). Thus \(j=t-F(n)\) is integral and lies from \(0\)
+to \(4\), and \(a=r+3j-i\). Conversely each admissible \(j\) gives
+exactly the stated family of representations.
+
+For example, if \(r=0\), the first new entry is the sum of entries
+\(0,1,2,3\), corresponding to units digits \(0,3,6,9\). The next two
+entries both sum entries \(1,2,3\). This replaces a branching search
+by a fixed number of additions per ternary digit.
+
+At height three, the previous maximum is \(210<3^5\). At height four
+it is \(21{,}210<3^{10}\). Lean's kernel reduces the two finite sums
+using five and ten digits respectively. The exact cutoff then follows
+from Theorem 3.\hfill\(\square\)
+
+\lean{population\_weighted\quad DecimalSeven.vec\_actual\quad population\_four\quad all\_fours}
+
+\page
+\heading{17.\quad The three highest bins}
+Return to the first \(N\) positive multiples of seven in base ten.
+Let \(E_j(N)\) count the inputs of height at most \(R_N-j\), with
+zero count for a negative threshold. Thus \(E_j(N)\) is the number
+outside the highest \(j\) bins.
+
+\fact{Theorem 13} The number missed depends sharply on the width.
+\[
+ \begin{aligned}
+  7^4 E_3(N)^9&\le N^5 &&\text{for every }N\ge1,\\
+       E_2(N)^{10}&> N^9 &&\text{for infinitely many }N.
+ \end{aligned}
+\]
+Three bins therefore capture all but \(O(N^{5/9})\) observations.
+The two highest bins alone can miss more than \(N^{9/10}\).
+
+\subhead{A separation propagated from finite data}
+We first prove \(u_h^9\le e_{h+3}^5\) for every \(h\).
+Lean checks the ten cases \(0\le h<10\) directly. At \(h=10\) it checks
+the stronger \(3^{56}u_h^9\le e_{h+3}^5\).
+This stronger inequality propagates. Indeed suppose
+\[
+      3^{56}F(x)^9\le F(y)^5,\qquad
+      10^k\le x<10^{k+1},\quad 10^\ell\le y<10^{\ell+1}.
+\]
+Then \(F(x)\ge3^k\) and \(F(y)\le10\cdot3^{\ell+1}\le3^{\ell+4}\).
+Hence \(56+9k\le5(\ell+4)\), which implies \(27+9(k+1)\le5\ell\).
+Using \(3^{56}\le10^{27}\) proves \(3^{56}x^9\le y^5\). Apply this
+with \(x=u_{h+1}\) and \(y=e_{h+4}\).
+
+If \(R_N\ge3\), put \(h=R_N-3\). Then
+\(7E_3(N)\le u_h\) and \(e_{h+3}\le7N\). The separation gives
+the first inequality. The case \(R_N<3\) is immediate.
+
+\subhead{Why two bins give a different bound}
+At \(h=5\) we have \(e_{h+2}\le u_h\). This persists since the least
+preimage of a smaller target is no larger than the greatest preimage of
+a larger one. Take \(N=u_h/7\), so \(R_N\ge h+2\) and
+\(E_2(N)\ge P_h\). By Theorems 4 and 5,
+\[
+ \liminf_{h\to\infty}\frac{\log P_h}{\log u_h}
+    \ge\frac{\log3}{\log(10/3)}>\frac9{10},
+\]
+where the last step is \(3^{19}>10^9\). Thus eventually
+\(P_h^{10}>u_h^9\ge N^9\), proving the claim.\hfill\(\square\)
+
+\lean{DecimalSeven.propagate\quad three\_gap\quad top\_three\quad abundant\quad top\_two}
+
+\page
+\heading{18.\quad Two sharp percentages}
+The power bound has a useful consequence for the same decimal
+example. The constants below are exact and hold for every prefix
+in the stated range.
+
+\fact{Theorem 14} The three highest bins contain at least
+\(10/11\) of the first \(N\) multiples of seven for every \(N\ge1\),
+with equality only at \(N=11\). For every \(N\ge1{,}000{,}000\)
+they contain at least \(99.9982\%\), with equality only at
+\(N=1{,}000{,}000\). Equivalently,
+\[
+      11E_3(N)\le N,\qquad
+      10^6 E_3(N)\le18N\quad(N\ge10^6\text{ in the latter bound}).
+\]
+
+\subhead{The unrestricted bound}
+If \(R_N\le2\), there is nothing outside the top three bins. If \(R_N=3\),
+there is only the target itself outside them. This record first appears
+at the input \(77=7\cdot11\). If \(R_N\ge4\), we have \(N\ge588/7=84\)
+and hence \(7^4N^4>11^9\). By Theorem 13,
+\[
+                    (11E_3(N))^9<N^9 .
+\]
+This gives the strict inequality throughout the remaining range.
+
+\subhead{The bound from one million onwards}
+For \(N=10^6\), the record is five since
+\(39{,}879\le 7\cdot10^6<289{,}789{,}899\).
+All three excluded classes are already complete, with a total of
+\(1+2+15=18\) inputs. This proves equality. For every larger prefix
+with the same record the fraction excluded is strictly smaller.
+
+If the record is six, the total outside the highest three bins is at most
+\(18+656=674\) by Theorem 12. Here
+\(7N\ge e_6=289{,}789{,}899\), so \(674\cdot10^6<18N\).
+
+Finally if \(R_N\ge7\), we have \(7N\ge e_7>7\cdot10^{13}\).
+The strict inequality \((10^6)^9 < 7^4\cdot18^9 N^4\) now gives the
+result by Theorem 13.\hfill\(\square\)
+
+The bins referred to here are defined by their heights. At a new record
+the highest bin contains just one observation. The conclusion concerns
+the mass of all three together.
+
+\lean{DecimalSeven.share\_all\quad outside\_million\quad after\_million\quad share\_million}
+
+\page
+\heading{19.\quad Every limiting percentage}
+The last result for the decimal example concerns what happens
+\emph{inside} the three highest bins.
+
+\fact{Theorem 15} For every \(p\in[0,1]\) there is a fixed \(k\in\{1,2\}\)
+and a strictly increasing sequence of sample sizes \(N_i\) such that
+\[
+                    1-\frac{E_k(N_i)}{N_i}\longrightarrow p.
+\]
+In words, any percentage can be approached using either the highest
+bin alone or the two highest together. The choice can depend on \(p\).
+The three highest together always approach \(100\%\).
+
+\subhead{Intervals of limiting shares}
+Return to any \(1\le q\le d\). Write \(x_k(N)=G_N(R_N-k)\), the fraction
+outside the highest \(k\) bins. In particular \(x_0=1\). Define
+\[
+      a_k=\liminf_{N\to\infty} x_k(N),\qquad
+      b_k=\limsup_{N\to\infty} x_k(N).
+\]
+Since \(R_N\) cannot decrease, the old observations below the threshold
+are still there at the next sample size. Thus
+\[
+           x_k(N+1)\ge x_k(N)-1/(N+1).
+\]
+Every value in \([a_k,b_k]\) is a subsequential limit. Indeed, given any
+interior value, the sequence crosses it downwards arbitrarily late and
+the overshoot tends to zero. The endpoints occur by boundedness.
+
+At each new record \(R_{N+1}\ge R_N+1\) we have the stronger inequality
+\[
+           x_{k+1}(N+1)\ge x_k(N)-1/(N+1).
+\]
+There are infinitely many such records, so \(a_k\le b_{k+1}\).
+The intervals overlap since both endpoints are nonincreasing in \(k\).
+They start at \(b_1=1\) and by Theorem 6 their union for \(k\ge1\)
+contains \((0,1]\).
+
+\subhead{Only two intervals are needed for seven}
+Here Theorem 13 gives \(x_3(N)\to0\), hence \(a_2\le b_3=0\).
+The first two intervals are \([a_1,1]\) and \([0,b_2]\) with
+\(a_1\le b_2\). At least one contains \(1-p\). This proves
+Theorem 15 without assuming either interval alone is the whole
+unit interval.\hfill\(\square\)
+
+\lean{relative\_spectrum\quad relative\_overlap\quad every\_share\quad DecimalSeven.any\_percentage}
+
+\page
+\heading{20.\quad A check against the motivating data}
+In base ten with divisor seven the first and last appearances are
+particularly far apart. The bounds below come from the digit inverses,
+independently of the prefix calculation.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Height & First input & Last input & Count through \(10{,}000\)\\
+\midrule
+0 & 7 & 7 & 1\\
+1 & 14 & 21 & 2\\
+2 & 28 & 210 & 15\\
+3 & 77 & \(21{,}210\) & 441\\
+4 & 588 & \(1{,}002{,}002{,}120\) & 969\\
+\bottomrule
+\end{tabular}
+\end{center}
+Figure 1 runs to \(10{,}000\) on the input axis \cite{article}. The table
+uses this cutoff. Taking the first \(10{,}000\) \emph{multiples} instead
+would run to \(70{,}000\) and give \(1,2,15,656,8{,}179,1{,}147\).
+Lean verifies both readings in \code{Mimic.DecimalSeven}.
+
+\subhead{Scope of the formal verification}
+\code{Mimic.main} covers the domain
+of the paper's Theorem 1. \code{Mimic.Signed.main} handles every positive
+divisor under the stopping rule in Section 13. The question specifies no centering or
+probability measure on the infinite set of multiples.
+The answer gives every finite histogram, whole-class sizes, density
+statements and an obstruction to a limiting distribution after centering.
+
+The bundled verification script builds the proofs, checks their public
+statements, inspects axiom dependencies and replays the declarations.
+This checks mathematical consequences of the definitions. Priority and
+the intended interpretation of an open-ended question remain matters
+for scholarly review.
+
+\subhead{Sources and earlier work}
+\begingroup
+\footnotesize
+\makeatletter
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\bibitem{garden} M. Bhattacharyya. \source{https://www.openproblemgarden.org/op/distribution_and_upper_bound_of_mimic_numbers}{Distribution and upper bound of mimic numbers}. Open Problem Garden, 20 June 2009.
+\bibitem{article} M. Bhattacharyya, S. Bandyopadhyay and U. Maulik.
+\source{https://emis.de/ft/39404}{Non-primes are recursively divisible}.
+\textit{Acta Universitatis Apulensis} 19 (2009), 147--151.
+\bibitem{pomona} M. Patterson, J. Fontana and O. Galindo.
+\source{https://www.pomona.edu/academics/departments/mathematics-statistics/departmental-news/posts/mathematics-student-poster-session-2017}{Asymptotic Behavior of Mimic Numbers}.
+Pomona College poster abstract, 2017. Reports unboundedness, growth of individual heights and preliminary counting work.
+\bibitem{lts} \source{https://lefttosolve.com/p/opg-distribution-and-upper-bound-of-mimic-numbers}{Left to Solve, statement review}, 27 November 2026, and
+\source{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9085}{earlier Lean submission by Salofe}. The review accepted the boundedness argument and left the distribution question open.
+\end{thebibliography}
+\makeatother
+\endgroup
+\end{document}

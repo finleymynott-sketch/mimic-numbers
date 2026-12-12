@@ -1,0 +1,29 @@
+{
+  "retrieved_utc": "2026-12-12T19:37:53Z",
+  "metadata_url": "https://lefttosolve.com/api/problems/opg-distribution-and-upper-bound-of-mimic-numbers",
+  "metadata_raw_sha256": "6fbea51d777e085053c764444b46c4c4655d894f443fd61a7aecfb8a285df6c1",
+  "selected_api_fields": {
+    "id": "opg-distribution-and-upper-bound-of-mimic-numbers",
+    "title": "Distribution and upper bound of mimic numbers",
+    "kind": "open",
+    "source": "Open Problem Garden",
+    "ref": "https://www.openproblemgarden.org/op/distribution_and_upper_bound_of_mimic_numbers",
+    "difficulty": 72,
+    "level": 99,
+    "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "review_url": "https://lefttosolve.com/p/opg-distribution-and-upper-bound-of-mimic-numbers",
+  "review_page_retrieved_utc": "2026-12-12T19:37:54Z",
+  "review_page_raw_sha256": "3b56d4499e5c36897c49a36fd67b7a4656978adca50c6f40c8074ca09e11b42a",
+  "earlier_submission": {
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9085",
+    "created_at": "2026-11-27T18:28:17.614956+00:00",
+    "handle": "Salofe"
+  },
+  "status_on_review_page": "Proof of a mis-stated version",
+  "review_summary": "The earlier proof settled the upper bound question. The one-digit recursion was judged insufficient to answer the distribution question.",
+  "original_paper_url": "https://emis.de/ft/39404",
+  "original_paper_sha256": "a746e937e31313cfe17e6bf9685c8c678323258538760ecb94a5b48c68faf2db",
+  "original_paper_pages": "Theorem 1 on p. 148. Definitions on p. 149. Distribution question and Figure 1 on p. 150.",
+  "interpretation": "This is a dated record of a public problem listing. It neither certifies originality nor rules out an earlier solution."
+}

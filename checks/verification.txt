@@ -1,0 +1,274 @@
+Mimic numbers verification
+Outputs grouped by check. Commands use paths relative to the package root.
+
+$ ./verify.sh --both
+Verification started 2026-12-12 19:28:23 UTC
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+Python 3.14.8
+Locked dependencies available for mathlib, plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries, Cli
+✔ [4/12] Built Cache.Cli (498ms)
+✔ [6/27] Built Cache.Lean (554ms)
+✔ [7/27] Built Cache.Cli:c.o (122ms)
+✔ [8/27] Built Cache.Lean:c.o (140ms)
+✔ [9/27] Built Cache.Infra (458ms)
+✔ [10/27] Built Cache.Infra:c.o (178ms)
+✔ [11/27] Built Batteries.Tactic.OpenPrivate (918ms)
+✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (944ms)
+✔ [13/27] Built Cache.IO (1.3s)
+✔ [14/27] Built Cache.Hashing (983ms)
+✔ [15/27] Built Cache.IO:c.o (1.4s)
+✔ [16/27] Built Cache.Hashing:c.o (412ms)
+✔ [17/27] Built Cache.Requests (2.1s)
+✔ [18/27] Built Cache.Marker (801ms)
+✔ [19/27] Built Cache.Marker:c.o (123ms)
+✔ [20/27] Built Cache.Query (901ms)
+✔ [21/27] Built Cache.Query:c.o (278ms)
+✔ [22/27] Built Cache.Requests:c.o (2.4s)
+✔ [23/27] Built Cache.Warning (802ms)
+✔ [24/27] Built Cache.Warning:c.o (236ms)
+✔ [25/27] Built Cache.Main (1.2s)
+✔ [26/27] Built Cache.Main:c.o (872ms)
+✔ [27/27] Built cache:exe (1.6s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 1935 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 1935 already-cached file(s)
+Completed successfully in 6342 ms!
+✔ [1952/1999] Built Solution.Basic (3.4s)
+✔ [1953/1999] Built Solution.Cluster (3.8s)
+✔ [1954/1999] Built Solution.Upper (2.5s)
+✔ [1955/1999] Built Solution.Distribution (2.7s)
+✔ [1956/1999] Built Solution.Lower (2.9s)
+✔ [1957/1999] Built Solution.Signed.Basic (2.7s)
+✔ [1958/1999] Built Solution.Smoothing (3.2s)
+✔ [1959/1999] Built Solution.Signed.Formula (2.9s)
+✔ [1960/1999] Built Solution.Thin (3.3s)
+✔ [1961/1999] Built Solution.LogScale (4.6s)
+✔ [1962/1999] Built Solution.Signed.Distribution (2.8s)
+✔ [1963/1999] Built Solution.Density (2.9s)
+✔ [1964/1999] Built Solution.Porosity (2.9s)
+✔ [1965/1999] Built Solution.Signed.Alternating (3.0s)
+✔ [1966/1999] Built Solution.Support (2.6s)
+✔ [1967/1999] Built Solution.Branching (3.1s)
+✔ [1968/1999] Built Solution.Signed.Inverse (3.2s)
+✔ [1969/1999] Built Solution.Transfer (3.3s)
+✔ [1970/1999] Built Solution.Signed.Gaps (4.1s)
+✔ [1971/1999] Built Solution.Population (4.5s)
+✔ [1972/1999] Built Solution.Compute (3.2s)
+✔ [1973/1999] Built Solution.Signed.Density (3.5s)
+✔ [1974/1999] Built Solution.Concentration (3.4s)
+✔ [1975/1999] Built Solution.Signed.Complete (3.4s)
+✔ [1976/1999] Built Solution.DigitConcentration (3.0s)
+✔ [1977/1999] Built Solution.Report (2.0s)
+✔ [1978/1999] Built Solution.Tail (3.2s)
+✔ [1979/1999] Built Solution.Mean (3.1s)
+✔ [1980/1999] Built Solution.DigitSum.Rows (3.4s)
+✔ [1981/1999] Built Solution.Oscillation (3.5s)
+✔ [1982/1999] Built Solution.DigitSum.Shape (3.4s)
+✔ [1983/1999] Built Solution.Profile (3.4s)
+✔ [1984/1999] Built Solution.DigitSum.Frequencies (3.7s)
+✔ [1985/1999] Built Solution.DigitSum.Gaps (3.0s)
+✔ [1986/1999] Built Solution.Example (25s)
+✔ [1987/1999] Built Solution.DigitSum.Near (2.8s)
+✔ [1988/1999] Built Solution.DigitSum.Tilt (3.3s)
+✔ [1989/1999] Built Solution.DigitSum.Strict (2.8s)
+✔ [1990/1999] Built Solution.Decimal (9.7s)
+✔ [1991/1999] Built Solution.DigitSum.Rates (2.9s)
+✔ [1992/1999] Built Solution.DigitSum.Limits (2.8s)
+✔ [1993/1999] Built Solution.DigitSum.Spectrum (2.3s)
+✔ [1994/1999] Built Solution.Cutoffs (7.3s)
+✔ [1995/1999] Built Solution.Three (4.2s)
+✔ [1996/1999] Built Solution.Share (3.5s)
+✔ [1997/1999] Built Solution.DecimalProfile (2.7s)
+✔ [1998/1999] Built Solution (2.6s)
+Build completed successfully (1999 jobs).
+Checking pinned dependencies against the manifest
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Checking the public statements and allowed axioms
+'Mimic.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.earliest_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.last_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.earliest_digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.infinite_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.population_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.moving_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.uniform_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.height_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.earliest_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.last_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.mass_limit_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.population_loglog_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.orbit_147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.first_appearances' depends on axioms: [propext, Quot.sound]
+'Mimic.DecimalSeven.final_appearances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.histogram_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.record_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.digit_sum_tight_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.mean_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.mean_loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.first_iff_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.missed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.infinite_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.moving_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.gaps_by' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.alternating_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Transfer.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Transfer.histogram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Transfer.histogram_eq_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1616 declarations (1389 theorem declarations including generated auxiliaries) across 47 solution modules. Only standard Lean axioms occur.
+'Mimic.Signed.report_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.report_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.Signed.report_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.population_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.population_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.all_fours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.centered_cdf_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.record_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.ten_thousand_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.full_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.log_edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.log_edge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.lower_two_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.upper_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.binary_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DigitSum.limit_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.three_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.top_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.share_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.share_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.outside_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.cluster_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.relative_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.relative_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.every_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.relative_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.two_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mimic.DecimalSeven.any_percentage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying all project modules
+replaying Solution
+replaying Solution.Density
+replaying Solution.Concentration
+replaying Solution.Report
+replaying Solution.Cutoffs
+replaying Solution.Profile
+replaying Solution.Decimal
+replaying Solution.LogScale
+replaying Solution.Porosity
+replaying Solution.DigitSum.Tilt
+replaying Solution.DigitSum.Rows
+replaying Solution.DigitSum.Gaps
+replaying Solution.DigitSum.Rates
+replaying Solution.DigitSum.Limits
+replaying Solution.DigitSum.Spectrum
+replaying Solution.DigitSum.Near
+replaying Solution.DigitSum.Frequencies
+replaying Solution.DigitSum.Shape
+replaying Solution.DigitSum.Strict
+replaying Solution.Mean
+replaying Solution.Example
+replaying Solution.Signed.Density
+replaying Solution.Signed.Alternating
+replaying Solution.Signed.Gaps
+replaying Solution.Signed.Complete
+replaying Solution.Signed.Formula
+replaying Solution.Signed.Basic
+replaying Solution.Signed.Distribution
+replaying Solution.Signed.Inverse
+replaying Solution.Smoothing
+replaying Solution.Upper
+replaying Solution.Population
+replaying Solution.DecimalProfile
+replaying Solution.Support
+replaying Solution.Lower
+replaying Solution.Basic
+replaying Solution.Distribution
+replaying Solution.Compute
+replaying Solution.Share
+replaying Solution.Oscillation
+replaying Solution.DigitConcentration
+replaying Solution.Branching
+replaying Solution.Thin
+replaying Solution.Tail
+replaying Solution.Transfer
+replaying Solution.Cluster
+replaying Solution.Three
+Project replay passed
+Replaying the complete imported environment in a fresh kernel environment
+replaying Solution with --fresh
+Fresh replay passed
+Checking the executable against independent counts
+Matched 3566 small and boundary cases and 7 full-block polynomial checks.
+Every report had positive bins and normalized exactly, including non-hits.
+Base 10, divisor 7, cutoff 10000 returned [1, 2, 15, 441, 969].
+Matched the first 10,000 multiples separately at cutoff 70,000.
+Direct enumeration through one million multiples matched the Lean calculator.
+Checked both top-three bounds on every prefix up to one million.
+The 10/11 equality occurred only at N=11. Exactly 18 were outside at N=1,000,000.
+Matched 11 binary binomial checks through 2^765 - 1.
+Total matched calculator cases: 3585.
+An independent inverse count gave 656 inputs of height three and 2,639,818 of height four.
+Lean4Lean 8a3735aa0b6674445a04ec48a75fdbdd3343020a, built with leanprover/lean4:v4.33.1
+Starting the Lean4Lean fresh replay and name comparison
+Lean4Lean replayed 329737 declarations in a fresh environment, including imports.
+Matched all 1389 project theorem declarations, 197 definitions and 7 inductive types in 47 modules.
+The checker regenerates 7 constructors and 7 recursors. It omits 9 compiler-generated unsafe recursion helpers. No theorem was omitted.
+All requested checks passed 2026-12-12 19:41:42 UTC
+
+Checking five direct statements in standard notation
+$ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/FromDigits.olean FromDigits.lean
+'FromDigits.boundedness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromDigits.fixed_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromDigits.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromDigits.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FromDigits.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env leanchecker --verbose FromDigits
+replaying FromDigits
+Direct statement replay passed
+$ lake env leanchecker --verbose --fresh FromDigits
+replaying FromDigits with --fresh
+Fresh direct statement replay passed 2026-12-12 19:38:56 UTC
+
+$ lake env lean --run Histogram.lean 10 7 1002002120 >report.txt
+$ cat report.txt
+Base 10, divisor 7, cutoff 1002002120 (inclusive)
+143143160 positive multiples, 0 without a height
+Height and count
+  0    1
+  1    2
+  2    15
+  3    656
+  4    2639818
+  5    112132777
+  6    28369891
+$ python3 checks/enumerate_seven.py report.txt
+Visited all 143,143,160 positive multiples of seven through 1,002,002,120.
+Counts by first hitting time: [1, 2, 15, 656, 2639818, 112132777, 28369891]
+The 2,639,818th four-step input was 1,002,002,120.
+Every count and the non-hit total matched the Lean calculator.
